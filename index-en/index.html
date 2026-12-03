@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="计算巢是阿里云开放给企业应用服务商的服务管理平台。服务商能够在计算巢上发布私有化部署服务，为其客户提供云上软件一键部署的能力；同时也支持全托管模式的服务，赋能服务商托管其客户资源。">
+  <title>English - Aliyun 计算巢 x Tududi</title>
+
+  <link rel="shortcut icon" href="../img/favicon.ico">
+
+  <link rel="stylesheet" href="https://unpkg.com/purecss@1.0.0/build/pure-min.css">
+  <link rel="stylesheet" href="../css/theme.css">
+  
+
+  
+
+  
+  
+
+  
+    <script src="../search/main.js"></script>
+  
+
+  
+
+  <script src="../js/highlight.min.js"></script>
+  <script>hljs.highlightAll();</script>
+</head>
+
+<body>
+  <div class="container">
+    <div class="nav">
+      <div class="nav-inner">
+        <div class="logo">
+          <img src="./img/logo-2x.png">
+        </div>
+        <div class="nav-list">
+          <ul>
+          
+              <li><a href="#tududi-compute-nest-deployment-guide">Tududi Compute Nest Deployment Guide</a></li>
+              
+                  <li><a href="#about-the-service">About the Service</a></li>
+                  
+              
+                  <li><a href="#billing">Billing</a></li>
+                  
+              
+                  <li><a href="#ram-permissions">RAM Permissions</a></li>
+                  
+              
+                  <li><a href="#deployment-steps">Deployment Steps</a></li>
+                  
+              
+                  <li><a href="#first-use">First Use</a></li>
+                  
+                      <li class="li-h3"><a href="#1-sign-in-and-create-a-task">1. Sign in and create a task</a></li>
+                  
+                      <li class="li-h3"><a href="#2-administrator-password">2. Administrator password</a></li>
+                  
+                      <li class="li-h3"><a href="#3-data-persistence">3. Data persistence</a></li>
+                  
+                      <li class="li-h3"><a href="#4-optional-integrations">4. Optional integrations</a></li>
+                  
+                      <li class="li-h3"><a href="#5-access-origin">5. Access origin</a></li>
+                  
+              
+                  <li><a href="#parameters">Parameters</a></li>
+                  
+              
+                  <li><a href="#outputs">Outputs</a></li>
+                  
+              
+                  <li><a href="#security-notes">Security Notes</a></li>
+                  
+              
+                  <li><a href="#faq">FAQ</a></li>
+                  
+              
+                  <li><a href="#links">Links</a></li>
+                  
+              
+          
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="content theme-github">
+      
+      <div class="content-inner">        
+        
+        <h1 id="tududi-compute-nest-deployment-guide">Tududi Compute Nest Deployment Guide</h1>
+<h2 id="about-the-service">About the Service</h2>
+<p>Tududi is an MIT-licensed, self-hosted GTD task manager. It brings tasks, projects, notes, and recurring plans into a single web interface, organizes them by areas, goals, and tags, and supports CalDAV calendar sync. All accounts and data stay on your own instance.</p>
+<p>This Compute Nest service deploys Tududi 2.1.5 on a single ECS instance. The ECS image already includes PostgreSQL and Docker Compose.</p>
+<p>The entry point is port 3002 of the instance public IP. Sign in with the administrator email you provided at deployment and the administrator password shown in the service instance outputs.</p>
+<h2 id="billing">Billing</h2>
+<p>Using this template to build a service does not incur charges. Deploying a service instance incurs resource costs:</p>
+<ul>
+<li>ECS instance (minimum 2 vCPU, 4 GiB memory)</li>
+<li>System disk (fixed at 200 GiB ESSD)</li>
+<li>Public bandwidth (fixed at 5 Mbps)</li>
+</ul>
+<p>Both pay-as-you-go and subscription billing are supported. The estimated cost is shown before you confirm the order.</p>
+<h2 id="ram-permissions">RAM Permissions</h2>
+<p>If you create the service instance with a RAM user, attach the following policies to that user first.</p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AliyunECSFullAccess</td>
+<td>Manage ECS resources</td>
+</tr>
+<tr>
+<td>AliyunVPCFullAccess</td>
+<td>Manage VPC resources</td>
+</tr>
+<tr>
+<td>AliyunROSFullAccess</td>
+<td>Manage ROS resources</td>
+</tr>
+<tr>
+<td>AliyunComputeNestUserFullAccess</td>
+<td>Manage Compute Nest user-side resources</td>
+</tr>
+</tbody>
+</table>
+<h2 id="deployment-steps">Deployment Steps</h2>
+<ol>
+<li>Open the Compute Nest instance creation page, choose a region, and fill in the instance type, instance password, and administrator email. You can create a new VPC or use an existing VPC and vSwitch.</li>
+</ol>
+<p><a href="https://computenest.console.aliyun.com/service/instance/create/cn-hangzhou?type=user&amp;ServiceId=service-e7226b5bec20499c8e1b">Deployment link</a></p>
+<p><img alt="Create service instance" src="../create-instance.png" /></p>
+<ol>
+<li>
+<p>Review the price, click <strong>Next: Confirm Order</strong>, accept the service agreement, and click <strong>Create Now</strong>.</p>
+</li>
+<li>
+<p>Wait until the instance is deployed. Then open the <strong>Outputs</strong> section of the instance details and note <code>tududi_3002_url</code>, the administrator email note, and <code>AdminPassword</code>.</p>
+</li>
+<li>
+<p>Open the URL (<code>http://&lt;public-IP&gt;:3002</code>), sign in with your administrator email and the password from Outputs, and create your first task.</p>
+</li>
+</ol>
+<p><img alt="Tududi task view" src="../app.png" /></p>
+<h2 id="first-use">First Use</h2>
+<h3 id="1-sign-in-and-create-a-task">1. Sign in and create a task</h3>
+<p>Sign in with the administrator email from the deployment parameters and the password from Outputs. Tududi organizes work as Inbox → projects/areas → goals. Capture items in the Inbox first, then assign them to projects and due dates as needed.</p>
+<h3 id="2-administrator-password">2. Administrator password</h3>
+<p>The administrator password is generated randomly and is reset to the value shown in Outputs on every redeployment. Treat the Outputs value as authoritative. Change it inside the app after the first login; a later redeployment will still reset it to the Outputs value.</p>
+<h3 id="3-data-persistence">3. Data persistence</h3>
+<p>Tasks, projects, and notes live in the PostgreSQL volume <code>tududi_pgdata</code>. Attachments are stored in <code>/opt/tududi/uploads</code> and backups in <code>/opt/tududi/backups</code>. <code>docker compose down</code> or an instance reboot keeps the data; releasing the service instance deletes the system disk and everything on it, so back up these paths regularly.</p>
+<h3 id="4-optional-integrations">4. Optional integrations</h3>
+<p>Email notifications, OIDC/SSO, Telegram, Google Calendar, remote CalDAV, and the AI assistant are optional and disabled by default. To enable them, edit <code>/opt/tududi/.env</code> on the instance and run:</p>
+<pre><code class="language-bash">cd /opt/tududi &amp;&amp; docker compose up -d
+</code></pre>
+<h3 id="5-access-origin">5. Access origin</h3>
+<p>The public address of the instance is written to <code>TUDUDI_ALLOWED_ORIGINS</code> and <code>BASE_URL</code> during deployment, so the browser can open the service directly. If you later change the public IP or bind a domain, update both values and restart the containers.</p>
+<h2 id="parameters">Parameters</h2>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VpcOption</td>
+<td>Create a new VPC or use an existing one</td>
+<td>NewVPC</td>
+</tr>
+<tr>
+<td>VpcCidrBlock</td>
+<td>CIDR block of the new VPC</td>
+<td>192.168.0.0/16</td>
+</tr>
+<tr>
+<td>VSwitchCidrBlock</td>
+<td>CIDR block of the new vSwitch</td>
+<td>192.168.1.0/24</td>
+</tr>
+<tr>
+<td>EcsInstanceType</td>
+<td>ECS instance type (minimum 2 vCPU, 4 GiB)</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>InstancePassword</td>
+<td>ECS instance login password</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>TUDUDI_USER_EMAIL</td>
+<td>Administrator login email</td>
+<td>admin@example.com</td>
+</tr>
+<tr>
+<td>PayType</td>
+<td>Billing type</td>
+<td>PostPaid</td>
+</tr>
+<tr>
+<td>ZoneId</td>
+<td>Availability zone</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>VpcId / VSwitchId</td>
+<td>Existing VPC and vSwitch IDs (when using an existing VPC)</td>
+<td>Empty</td>
+</tr>
+</tbody>
+</table>
+<h2 id="outputs">Outputs</h2>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tududi_3002_url</td>
+<td>Tududi URL (port 3002)</td>
+</tr>
+<tr>
+<td>AdminPassword</td>
+<td>Randomly generated administrator password</td>
+</tr>
+<tr>
+<td>AdminEmailNote</td>
+<td>Administrator email explanation</td>
+</tr>
+<tr>
+<td>PasswordNote</td>
+<td>Password reset behavior on redeployment</td>
+</tr>
+<tr>
+<td>DataPersistenceNote</td>
+<td>Data locations and backup advice</td>
+</tr>
+<tr>
+<td>AccessNote</td>
+<td>Access origin auto-configuration</td>
+</tr>
+<tr>
+<td>OptionalIntegrationNote</td>
+<td>Optional integrations and how to enable them</td>
+</tr>
+<tr>
+<td>SourceLicenseNote</td>
+<td>License and upstream attribution</td>
+</tr>
+<tr>
+<td>DBPassword / SessionSecret / EncryptionKey</td>
+<td>Auto-generated database password, session secret, and encryption key</td>
+</tr>
+</tbody>
+</table>
+<h2 id="security-notes">Security Notes</h2>
+<ul>
+<li>The service is exposed on port 3002 of the public IP; the template security group allows only that port. The administrator account is password-protected, so avoid weak passwords.</li>
+<li>The database password, session secret, and encryption key are generated during deployment and stored in <code>/opt/tududi/.env</code> (mode 600). No manual configuration is needed; do not share these values.</li>
+<li>Integrations such as email, Telegram, Google Calendar, CalDAV, and the AI assistant make outbound requests only after you enable them. Without them the instance does not send data to third parties.</li>
+<li>All data lives on the system disk. Releasing the service instance deletes it, so back up <code>/opt/tududi/uploads</code> and the <code>tududi_pgdata</code> volume beforehand.</li>
+</ul>
+<h2 id="faq">FAQ</h2>
+<p><strong>Login says the email or password is wrong.</strong>
+Use the value of <code>TUDUDI_USER_EMAIL</code> (default <code>admin@example.com</code>) and the password shown in <code>AdminPassword</code> under Outputs. Redeployment resets the password to that value.</p>
+<p><strong>I forgot the administrator password.</strong>
+Check <code>AdminPassword</code> in the service instance outputs. On a running instance you can also reset it with <code>cd /opt/tududi &amp;&amp; docker compose exec -T tududi node scripts/user-create.js &lt;email&gt; &lt;new-password&gt; true --update-password</code>.</p>
+<p><strong>Attachment uploads fail or the disk is full.</strong>
+Attachments are stored in <code>/opt/tududi/uploads</code> on the fixed 200 GiB system disk. Monitor free space and copy backups off the instance regularly.</p>
+<h2 id="links">Links</h2>
+<ul>
+<li>Upstream repository: https://github.com/chrisvel/tududi</li>
+<li>Upstream documentation: https://github.com/chrisvel/tududi#readme</li>
+<li>License: MIT</li>
+</ul>
+        
+      </div>
+
+      <div class="copyrights">© 2009-2022 Aliyun.com 版权所有</div>
+    </div>
+  </div>
+  
+  <!--
+  MkDocs version      : 1.6.1
+  Docs Build Date UTC : 2026-12-03 02:31:59.941476+00:00
+  -->
+</body>
+</html>

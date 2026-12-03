@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="计算巢是阿里云开放给企业应用服务商的服务管理平台。服务商能够在计算巢上发布私有化部署服务，为其客户提供云上软件一键部署的能力；同时也支持全托管模式的服务，赋能服务商托管其客户资源。">
+  <title>中文 - Aliyun 计算巢 x Tududi</title>
+
+  <link rel="shortcut icon" href="img/favicon.ico">
+
+  <link rel="stylesheet" href="https://unpkg.com/purecss@1.0.0/build/pure-min.css">
+  <link rel="stylesheet" href="css/theme.css">
+  
+
+  
+
+  
+  
+
+  
+    <script src="search/main.js"></script>
+  
+
+  
+
+  <script src="js/highlight.min.js"></script>
+  <script>hljs.highlightAll();</script>
+</head>
+
+<body>
+  <div class="container">
+    <div class="nav">
+      <div class="nav-inner">
+        <div class="logo">
+          <img src="./img/logo-2x.png">
+        </div>
+        <div class="nav-list">
+          <ul>
+          
+              <li><a href="#tududi">Tududi 计算巢部署文档</a></li>
+              
+                  <li><a href="#_1">服务说明</a></li>
+                  
+              
+                  <li><a href="#_2">计费说明</a></li>
+                  
+              
+                  <li><a href="#ram">RAM账号所需权限</a></li>
+                  
+              
+                  <li><a href="#_3">服务实例部署流程</a></li>
+                  
+                      <li class="li-h3"><a href="#_4">部署步骤</a></li>
+                  
+              
+                  <li><a href="#_5">首次使用说明</a></li>
+                  
+                      <li class="li-h3"><a href="#1">1. 登录并创建第一个任务</a></li>
+                  
+                      <li class="li-h3"><a href="#2">2. 管理员密码</a></li>
+                  
+                      <li class="li-h3"><a href="#3">3. 数据持久化</a></li>
+                  
+                      <li class="li-h3"><a href="#4">4. 修改运行参数</a></li>
+                  
+                      <li class="li-h3"><a href="#5">5. 访问地址与跨域</a></li>
+                  
+              
+                  <li><a href="#_6">参数说明</a></li>
+                  
+              
+                  <li><a href="#_7">输出说明</a></li>
+                  
+              
+                  <li><a href="#_8">安全与使用说明</a></li>
+                  
+              
+                  <li><a href="#_9">常见问题</a></li>
+                  
+              
+                  <li><a href="#_10">官方链接</a></li>
+                  
+              
+          
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="content theme-github">
+      
+      <div class="content-inner">        
+        
+        <h1 id="tududi">Tududi 计算巢部署文档</h1>
+<h2 id="_1">服务说明</h2>
+<p>Tududi 是一款 MIT 许可开源自托管的 GTD 任务管理工具：把任务、项目、笔记与循环计划集中在一个 Web 界面里管理，按区域（Area）、目标（Goal）、标签组织，并支持 CalDAV 日历同步，所有账号与数据都保存在实例本机。</p>
+<p>本计算巢服务采用单机 ECS 部署，ECS 镜像内已预置 Tududi 2.1.5、PostgreSQL 与 Docker Compose 运行环境。</p>
+<p>访问入口为实例公网 IP 的 3002 端口。打开地址使用部署时填写的管理员邮箱与输出中的管理员密码登录。</p>
+<h2 id="_2">计费说明</h2>
+<p>通过此服务模板构建服务不产生费用。用户部署服务实例时，资源费用主要涉及：</p>
+<ul>
+<li>ECS 实例规格（最低 2 vCPU、4 GiB 内存）</li>
+<li>系统盘容量（模板固定 200 GiB ESSD）</li>
+<li>公网带宽（模板固定 5 Mbps）</li>
+</ul>
+<p>计费方式支持按量付费和包年包月，预估费用会在部署前实时展示。</p>
+<h2 id="ram">RAM账号所需权限</h2>
+<p>若使用 RAM 用户创建服务实例，需要在创建服务实例前为该 RAM 用户添加相应权限。</p>
+<table>
+<thead>
+<tr>
+<th>权限策略名称</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AliyunECSFullAccess</td>
+<td>管理云服务器 ECS 的权限</td>
+</tr>
+<tr>
+<td>AliyunVPCFullAccess</td>
+<td>管理专有网络 VPC 的权限</td>
+</tr>
+<tr>
+<td>AliyunROSFullAccess</td>
+<td>管理资源编排 ROS 的权限</td>
+</tr>
+<tr>
+<td>AliyunComputeNestUserFullAccess</td>
+<td>管理计算巢服务用户侧资源的权限</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">服务实例部署流程</h2>
+<h3 id="_4">部署步骤</h3>
+<ol>
+<li>打开计算巢服务实例创建页面，选择部署地域，填写实例规格、实例密码与管理员登录邮箱。网络可选择新建 VPC，也可以选择已有的 VPC 与交换机。</li>
+</ol>
+<p><a href="https://computenest.console.aliyun.com/service/instance/create/cn-hangzhou?type=user&amp;ServiceId=service-e7226b5bec20499c8e1b">部署链接</a></p>
+<p><img alt="创建服务实例" src="create-instance.png" /></p>
+<ol>
+<li>
+<p>确认询价明细后点击 <strong>下一步：确认订单</strong>，同意服务协议并点击 <strong>立即创建</strong>。</p>
+</li>
+<li>
+<p>等待服务实例部署完成。部署完成后，在服务实例详情页的 <strong>输出</strong> 区域查看 <code>tududi_3002_url</code> 访问地址、管理员邮箱说明与 <code>AdminPassword</code>。</p>
+</li>
+<li>
+<p>用浏览器打开输出中的访问地址（<code>http://&lt;实例公网IP&gt;:3002</code>），使用部署时填写的管理员邮箱与输出中的管理员密码登录，创建第一个任务。</p>
+</li>
+</ol>
+<p><img alt="Tududi 任务界面" src="app.png" /></p>
+<h2 id="_5">首次使用说明</h2>
+<h3 id="1">1. 登录并创建第一个任务</h3>
+<p>用部署参数里的管理员邮箱 + 输出中的管理员密码登录。Tududi 以「Inbox → 项目/区域 → 目标」的层级组织任务，先把待办录入 Inbox，再按需要分配到具体项目与截止日期。</p>
+<h3 id="2">2. 管理员密码</h3>
+<p>管理员密码由系统随机生成，每次重新部署都会重置为输出页展示的值，因此请以服务实例输出为准。建议登录后尽快在应用内修改为自行保管的口令；修改后如果再次重新部署，密码仍会回到输出页展示的值。</p>
+<h3 id="3">3. 数据持久化</h3>
+<p>任务、项目与笔记数据保存在 PostgreSQL 数据卷 <code>tududi_pgdata</code>，附件保存在 <code>/opt/tududi/uploads</code>，备份文件放在 <code>/opt/tududi/backups</code>。执行 <code>docker compose down</code> 或重启实例不会丢数据；释放服务实例会连同系统盘一起删除，请定期备份上述目录。</p>
+<h3 id="4">4. 修改运行参数</h3>
+<p>邮件通知、OIDC/SSO、Telegram、Google 日历、远程 CalDAV、AI 助手等均为可选功能，默认关闭。如需启用，登录实例编辑 <code>/opt/tududi/.env</code>，然后执行：</p>
+<pre><code class="language-bash">cd /opt/tududi &amp;&amp; docker compose up -d
+</code></pre>
+<h3 id="5">5. 访问地址与跨域</h3>
+<p>部署时已自动把实例公网地址写入 <code>TUDUDI_ALLOWED_ORIGINS</code> 与 <code>BASE_URL</code>，直接用浏览器打开即可。如果之后更换了公网 IP 或绑定了域名，需要同步修改这两个值并重启容器。</p>
+<h2 id="_6">参数说明</h2>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+<th>默认值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VpcOption</td>
+<td>网络类型，新建 VPC 或使用已有 VPC</td>
+<td>NewVPC</td>
+</tr>
+<tr>
+<td>VpcCidrBlock</td>
+<td>新建 VPC 的网段</td>
+<td>192.168.0.0/16</td>
+</tr>
+<tr>
+<td>VSwitchCidrBlock</td>
+<td>新建交换机的网段</td>
+<td>192.168.1.0/24</td>
+</tr>
+<tr>
+<td>EcsInstanceType</td>
+<td>ECS 实例规格，最低 2 vCPU 4 GiB</td>
+<td>无</td>
+</tr>
+<tr>
+<td>InstancePassword</td>
+<td>实例登录密码</td>
+<td>无</td>
+</tr>
+<tr>
+<td>TUDUDI_USER_EMAIL</td>
+<td>管理员登录邮箱</td>
+<td>admin@example.com</td>
+</tr>
+<tr>
+<td>PayType</td>
+<td>付费类型</td>
+<td>PostPaid</td>
+</tr>
+<tr>
+<td>ZoneId</td>
+<td>可用区</td>
+<td>无</td>
+</tr>
+<tr>
+<td>VpcId / VSwitchId</td>
+<td>已有 VPC 与交换机 ID（选择已有 VPC 时填写）</td>
+<td>空</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_7">输出说明</h2>
+<table>
+<thead>
+<tr>
+<th>输出</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tududi_3002_url</td>
+<td>Tududi 访问地址（端口 3002）</td>
+</tr>
+<tr>
+<td>AdminPassword</td>
+<td>系统随机生成的管理员密码</td>
+</tr>
+<tr>
+<td>AdminEmailNote</td>
+<td>管理员邮箱说明</td>
+</tr>
+<tr>
+<td>PasswordNote</td>
+<td>管理员密码重置规则说明</td>
+</tr>
+<tr>
+<td>DataPersistenceNote</td>
+<td>数据目录与备份说明</td>
+</tr>
+<tr>
+<td>AccessNote</td>
+<td>访问地址与跨域自动配置说明</td>
+</tr>
+<tr>
+<td>OptionalIntegrationNote</td>
+<td>可选集成开关说明</td>
+</tr>
+<tr>
+<td>SourceLicenseNote</td>
+<td>开源许可与来源说明</td>
+</tr>
+<tr>
+<td>DBPassword / SessionSecret / EncryptionKey</td>
+<td>数据库口令与会话/加密密钥（自动生成）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_8">安全与使用说明</h2>
+<ul>
+<li>访问地址为实例公网 IP 的 3002 端口，模板安全组只放行该端口；管理员账号有密码鉴权，请勿使用弱口令。</li>
+<li>数据库口令、会话密钥与加密密钥在部署时自动生成并写入 <code>/opt/tududi/.env</code>（权限 600），无需手工配置，也不要随意外传。</li>
+<li>邮件、Telegram、Google 日历、CalDAV、AI 助手等集成开启后，实例会主动访问对应外部服务；未开启时不会向第三方发送数据。</li>
+<li>所有数据保存在系统盘，释放服务实例会一并删除，请提前备份 <code>/opt/tududi/uploads</code> 与 <code>tududi_pgdata</code> 数据卷。</li>
+</ul>
+<h2 id="_9">常见问题</h2>
+<p><strong>登录提示邮箱或密码错误？</strong>
+邮箱为部署参数 <code>TUDUDI_USER_EMAIL</code> 的取值（默认 <code>admin@example.com</code>），密码在服务实例输出的 <code>AdminPassword</code> 中；重新部署后密码会回到输出页展示的值。</p>
+<p><strong>忘记管理员密码？</strong>
+在服务实例输出页查看 <code>AdminPassword</code>。如果实例仍保留，也可以在实例内执行 <code>cd /opt/tududi &amp;&amp; docker compose exec -T tududi node scripts/user-create.js &lt;邮箱&gt; &lt;新密码&gt; true --update-password</code> 重置。</p>
+<p><strong>上传附件失败或空间不足？</strong>
+附件保存在 <code>/opt/tududi/uploads</code>，系统盘固定 200 GiB，请留意剩余空间；备份文件建议定期转存到实例外部。</p>
+<h2 id="_10">官方链接</h2>
+<ul>
+<li>官方仓库：https://github.com/chrisvel/tududi</li>
+<li>官方文档：https://github.com/chrisvel/tududi#readme</li>
+<li>许可证：MIT</li>
+</ul>
+        
+      </div>
+
+      <div class="copyrights">© 2009-2022 Aliyun.com 版权所有</div>
+    </div>
+  </div>
+  
+  <!--
+  MkDocs version      : 1.6.1
+  Docs Build Date UTC : 2026-12-03 02:31:59.921703+00:00
+  -->
+</body>
+</html>
